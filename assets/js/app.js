@@ -324,6 +324,55 @@ function onhandleup() {
 
 }
 
+
+function onDelete(fid) {
+
+    Swal.fire({
+        title: 'Are you sure?',
+        text: 'You want to delete this furniture?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, Delete!'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            
+            let getIndex = furnitureList.findIndex(
+                furniture => furniture.fid === fid
+            );
+
+            
+            if (getIndex === -1) return;
+
+            
+            furnitureList.splice(getIndex, 1);
+
+        
+            saveToLocalStorage();
+
+            
+            createTable(furnitureList);
+
+            Swal.fire({
+                title: 'Deleted!',
+                text: 'Furniture deleted successfully!',
+                icon: 'success'
+            });
+
+        }
+
+    });
+
+}
+
+
+
+saveToLocalStorage();
+createTable(furnitureList);
+
 updateBtn.addEventListener('click', onhandleup);
 
 
