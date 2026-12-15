@@ -1,7 +1,7 @@
 
 const cl = console.log;
 
-// GET HTML ELEMENTS
+
 const furnitureForm = document.getElementById('furnitureForm');
 
 const fnameControl = document.getElementById('fname');
@@ -239,5 +239,92 @@ function onhandleadd(fur){
         icon: 'success'
     });
 }
+
+
+function onEdit(fid) {
+
+    editId = fid;
+
+    
+    furnitureForm.setAttribute('edit-id', fid);
+
+    let editObj = furnitureList.find(
+        furniture => furniture.fid === fid
+    );
+
+    if (!editObj) return;
+
+    fnameControl.value = editObj.fname;
+    categoryControl.value = editObj.category;
+    priceControl.value = editObj.price;
+    quantityControl.value = editObj.quantity;
+    brandControl.value = editObj.brand;
+    imageControl.value = editObj.image;
+    descriptionControl.value = editObj.description;
+
+    submitBtn.classList.add('d-none');
+    updateBtn.classList.remove('d-none');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+}
+
+
+function onhandleup() {
+
+    if (!furnitureForm.reportValidity()) return;
+
+    
+    let update_ID = Number(furnitureForm.getAttribute('edit-id'));
+
+    
+    let getindex = furnitureList.findIndex(
+        f => f.fid === update_ID
+    );
+
+    if (getindex === -1) return;
+
+    
+    let updateObj = {
+
+        fid: update_ID,
+        fname: fnameControl.value.trim(),
+        category: categoryControl.value,
+        price: Number(priceControl.value),
+        quantity: Number(quantityControl.value),
+        brand: brandControl.value.trim(),
+        image: imageControl.value.trim(),
+        description: descriptionControl.value.trim()
+
+    };
+
+    
+    furnitureList[getindex] = updateObj;
+
+    
+    saveToLocalStorage();
+
+    
+    createTable(furnitureList);
+
+    
+    furnitureForm.removeAttribute('edit-id');
+
+    
+    resetForm();
+
+    Swal.fire({
+        title: 'Updated!',
+        text: 'Furniture updated successfully!',
+        icon: 'success'
+    });
+
+}
+
+updateBtn.addEventListener('click', onhandleup);
+
 
 furnitureForm.addEventListener('submit',onhandleadd)
