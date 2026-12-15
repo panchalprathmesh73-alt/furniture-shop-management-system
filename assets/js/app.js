@@ -19,10 +19,9 @@ const updateBtn = document.getElementById('updateBtn');
 
 const furnitureContainer = document.getElementById('furnitureContainer');
 
-// LOCAL STORAGE
 const STORAGE_KEY = 'FurnitureArr';
 
-// DEFAULT FURNITURE DATA
+
 const FurnitureArr = [
     {
         fid: 101,
@@ -126,13 +125,13 @@ const FurnitureArr = [
     }
 ];
 
-// INITIALIZE LOCAL STORAGE
+
 
 let furnitureList = JSON.parse(localStorage.getItem(STORAGE_KEY)) || FurnitureArr;
 
 let editId = null;
 
-// SAVE TO LOCAL STORAGE
+
 const saveToLocalStorage = () => {
     localStorage.setItem(
         STORAGE_KEY,
@@ -140,34 +139,23 @@ const saveToLocalStorage = () => {
     );
 };
 
-// RESET FORM
-const resetForm = () => {
+
+function resetForm() {
 
     furnitureForm.reset();
 
-    imagePreview.src =
-        'https://placehold.co/200x130?text=Furniture';
+    editId = null;
 
     submitBtn.classList.remove('d-none');
     updateBtn.classList.add('d-none');
 
-    editId = null;
-};
-
-// IMAGE PREVIEW
-imageControl.addEventListener('input', () => {
-
-    imagePreview.src = imageControl.value.trim() ||
-        'https://placehold.co/200x130?text=Furniture';
-
-});
-
+   }
 
 
 function createTable(Arr){
  let result = '';
 
-    Arr.forEach((furniture) => {
+    Arr.forEach((furniture) =>{
 
         result += `
             <div class="col-md-6 mb-4">
@@ -219,4 +207,37 @@ function createTable(Arr){
     furnitureContainer.innerHTML = result;
 
 }
-createTable(FurnitureArr);
+createTable(furnitureList);
+
+
+function onhandleadd(fur){
+    fur.preventDefault();
+
+    
+    const newFurniture = {
+        fid: Date.now(),
+        fname: fnameControl.value.trim(),
+        category: categoryControl.value,
+        price: Number(priceControl.value),
+        quantity: Number(quantityControl.value),
+        brand: brandControl.value.trim(),
+        image: imageControl.value.trim(),
+        description: descriptionControl.value.trim()
+    };
+
+    furnitureList.push(newFurniture);
+
+    saveToLocalStorage();
+
+    createTable(furnitureList);
+
+    resetForm();
+
+    Swal.fire({
+        title: 'Success!',
+        text: 'Furniture added successfully!',
+        icon: 'success'
+    });
+}
+
+furnitureForm.addEventListener('submit',onhandleadd)
