@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Furniture Shop Management System</title>
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h2 class="text-center mb-4">
+            Furniture Shop Management System
+        </h2>
+
+
+        <div class="card shadow mb-5">
+
+            <div class="card-header">
+                <h4 class="mb-0">Furniture Form</h4>
+            </div>
+
+            <div class="card-body">
+
+                <form id="furnitureForm">
+
+                    <div class="form-row">
+
+
+                        <div class="form-group col-md-6">
+                            <label>Furniture Name</label>
+                            <input type="text"
+                                id="fname"
+                                class="form-control"
+                                placeholder="Enter furniture name"
+                                required>
+                        </div>
+
+                        
+                        <div class="form-group col-md-6">
+                            <label>Category</label>
+                            <select id="category"
+                                class="form-control"
+                                required>
+
+                                <option value="">Select Category</option>
+                                <option value="Sofa">Sofa</option>
+                                <option value="Chair">Chair</option>
+                                <option value="Table">Table</option>
+                                <option value="Bed">Bed</option>
+                                <option value="Cupboard">Cupboard</option>
+
+                            </select>
+                        </div>
+
+                        
+                        <div class="form-group col-md-6">
+                            <label>Price</label>
+                            <input type="number"
+                                id="price"
+                                class="form-control"
+                                placeholder="Enter price"
+                                min="1"
+                                required>
+                        </div>
+
+                        
+                        <div class="form-group col-md-6">
+                            <label>Quantity</label>
+                            <input type="number"
+                                id="quantity"
+                                class="form-control"
+                                placeholder="Enter quantity"
+                                min="1"
+                                required>
+                        </div>
+
+                        
+                        <div class="form-group col-md-6">
+                            <label>Brand</label>
+                            <input type="text"
+                                id="brand"
+                                class="form-control"
+                                placeholder="Enter brand"
+                                required>
+                        </div>
+
+                        
+                        <div class="form-group col-md-6">
+                            <label>Furniture Image URL</label>
+                            <input type="text"
+                                id="image"
+                                class="form-control"
+                                placeholder="Enter image URL"
+                                required>
+
+                            <img id="imagePreview"
+                                src="https://placehold.co/200x130?text=Furniture"
+                                class="preview-img mt-3"
+                                alt="Furniture Preview">
+                        </div>
+
+                        
+                        <div class="form-group col-12">
+                            <label>Description</label>
+                            <textarea id="description"
+                                class="form-control"
+                                rows="3"
+                                placeholder="Enter furniture description"></textarea>
+                        </div>
+
+                    </div>
+
+                    
+                    <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-primary btn-block">
+                        Submit
+                    </button>
+
+                    <button type="button"
+                        id="updateBtn"
+                        class="btn btn-success btn-block d-none">
+                        Update
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <div class="furniture-list">
+
+            <h3 class="mb-4 text-center">
+                Available Furniture
+            </h3>
+
+            <div class="row" id="furnitureContainer">
+
+            
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="./assets/js/app.js"></script>
+
+</body>
+
+</html>
